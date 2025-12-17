@@ -1,0 +1,255 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #ef4444;
+  --bg: #0f0f0f;
+  --card-bg: #1a1a1a;
+  --border: #2d2d2d;
+  --text: #f1f1f1;
+  --text-light: #a0aec0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: radial-gradient(circle at top, #1a1a1a, #0f0f0f);
+  color: var(--text);
+  animation: pageFade 0.6s ease;
+}
+
+/* PAGE LOAD */
+@keyframes pageFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* HEADER */
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.85);
+  backdrop-filter: blur(8px);
+  padding: 20px 0;
+  text-align: center;
+  border-bottom: 1px solid var(--border);
+  z-index: 100;
+  animation: slideDown 0.6s ease;
+}
+
+@keyframes slideDown {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(0); }
+}
+
+nav a {
+  color: #cbd5e0;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: 600;
+  position: relative;
+  transition: color 0.3s;
+}
+
+nav a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: var(--primary);
+  left: 50%;
+  bottom: -6px;
+  transition: 0.3s;
+}
+
+nav a:hover::after {
+  width: 100%;
+  left: 0;
+}
+
+nav a:hover {
+  color: var(--primary);
+}
+
+/* MAIN */
+main {
+  margin-top: 120px;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+  padding: 50px 0;
+  animation: sectionFade 0.5s ease;
+}
+
+.section.active {
+  display: block;
+}
+
+@keyframes sectionFade {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* PROFILE */
+.profile-card {
+  background: linear-gradient(145deg, #1f1f1f, #151515);
+  padding: 40px;
+  border-radius: 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: 0 15px 40px rgba(0,0,0,0.5);
+  transition: transform 0.3s ease;
+}
+
+.profile-card:hover {
+  transform: translateY(-5px);
+}
+
+.profile-card img {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+  border: 3px solid var(--primary);
+  margin-bottom: 20px;
+  transition: transform 0.4s ease;
+}
+
+.profile-card img:hover {
+  transform: scale(1.05) rotate(1deg);
+}
+
+.profile-card span {
+  color: var(--primary);
+}
+
+.about-me-content {
+  margin-top: 25px;
+  padding: 20px;
+  background: #252525;
+  border-radius: 14px;
+  animation: softFade 0.6s ease;
+}
+
+/* TABS */
+.activity-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 25px 0;
+}
+
+.tab-btn {
+  padding: 10px 26px;
+  border-radius: 30px;
+  border: none;
+  background: #2d2d2d;
+  color: white;
+  cursor: pointer;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.tab-btn:hover {
+  background: #3a3a3a;
+  transform: translateY(-2px);
+}
+
+.tab-btn.active {
+  background: var(--primary);
+  box-shadow: 0 5px 15px rgba(239,68,68,0.5);
+}
+
+/* CONTENT */
+.activity-content {
+  display: none;
+  animation: contentFade 0.5s ease;
+}
+
+.activity-content.active {
+  display: block;
+}
+
+@keyframes contentFade {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* GRID */
+.activity-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 18px;
+}
+
+.skill-item {
+  background: linear-gradient(145deg, #262626, #1c1c1c);
+  padding: 16px;
+  border-radius: 12px;
+  border-left: 4px solid var(--primary);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.skill-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+}
+
+.activity-img {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  transition: transform 0.4s, box-shadow 0.4s;
+}
+
+.activity-img:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* CONTACT */
+#contact p {
+  text-align: center;
+  color: var(--text-light);
+  margin: 10px 0;
+  animation: softFade 0.6s ease;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  border-top: 1px solid var(--border);
+  margin-top: 40px;
+  color: var(--text-light);
+}
+
+/* SMALL ANIMATION */
+@keyframes softFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
